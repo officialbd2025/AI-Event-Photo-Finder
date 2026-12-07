@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Photo Finder</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #172033;
+    }
+    header {
+      background: #142b50;
+      color: white;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; }
+    main {
+      max-width: 700px;
+      margin: 35px auto;
+      padding: 25px;
+    }
+    .panel {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #15294a12;
+      text-align: center;
+    }
+    .upload {
+      border: 2px dashed #8296b5;
+      border-radius: 12px;
+      padding: 30px 15px;
+      margin: 20px 0;
+    }
+    input { max-width: 100%; }
+    button {
+      background: #1765d1;
+      color: white;
+      border: 0;
+      padding: 13px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    #preview {
+      display: none;
+      max-width: 220px;
+      max-height: 240px;
+      object-fit: contain;
+      margin: 18px auto;
+      border-radius: 10px;
+    }
+    #message { color: #52627a; margin-top: 18px; }
+    footer { text-align: center; color: #64748b; padding: 25px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Photo Finder</h1>
+    <p>Find your photos easily with AI</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Find Your Photos</h2>
+      <p>Upload a clear photo of your face to get started.</p>
+
+      <div class="upload">
+        <input type="file" id="photo" accept="image/*">
+        <img id="preview" alt="Selected photo preview">
+      </div>
+
+      <button id="searchBtn" disabled>Search Photos</button>
+      <p id="message">Please select a photo first.</p>
+    </section>
+  </main>
+
+  <footer>
+    AI Photo Finder | Free Demo
+  </footer>
+
+  <script>
+    const photo = document.getElementById("photo");
+    const preview = document.getElementById("preview");
+    const button = document.getElementById("searchBtn");
+    const message = document.getElementById("message");
+
+    photo.addEventListener("change", () => {
+      const file = photo.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        message.textContent = "Please select an image file.";
+        button.disabled = true;
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        message.textContent = "Image must be smaller than 5 MB.";
+        button.disabled = true;
+        return;
+      }
+
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = "block";
+      button.disabled = false;
+      message.textContent = "Photo selected successfully.";
+    });
+
+    button.addEventListener("click", () => {
+      message.textContent =
+        "Demo only: AI matching backend is not connected yet.";
+    });
+  </script>
+</body>
+</html>
